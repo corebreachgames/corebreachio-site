@@ -54,12 +54,13 @@ if (video && videoCover) {
   });
 }
 
-const gallery = [...document.querySelectorAll('[data-gallery]')];
 const lightbox = document.querySelector('#screenshot-dialog');
-if (gallery.length && lightbox && typeof lightbox.showModal === 'function') {
+if (lightbox && typeof lightbox.showModal === 'function') {
   const image = lightbox.querySelector('#lightbox-image');
+  const game = lightbox.querySelector('.lightbox-game');
   const caption = lightbox.querySelector('#lightbox-caption');
   const counter = lightbox.querySelector('.lightbox-counter');
+  let gallery;
   let activeIndex = 0;
   let opener;
   const showImage = (index) => {
@@ -67,18 +68,24 @@ if (gallery.length && lightbox && typeof lightbox.showModal === 'function') {
     const item = gallery[activeIndex];
     image.src = item.href;
     image.alt = item.querySelector('img').alt;
-    caption.textContent = item.dataset.caption;
+    caption.textContent = `${game.textContent} — ${item.dataset.caption}`;
     counter.textContent = `${activeIndex + 1} / ${gallery.length}`;
   };
-  gallery.forEach((item, index) => item.addEventListener('click', (event) => {
-    // Preserve normal new-tab and download behavior for modified clicks.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    opener = item;
-    showImage(index);
-    lightbox.showModal();
-    document.body.classList.add('modal-open');
-  }));
+  for (const group of document.querySelectorAll('.screenshot-gallery')) {
+    const items = group.querySelectorAll('[data-gallery]');
+    items.forEach((item, index) => item.addEventListener('click', (event) => {
+      // Preserve normal new-tab and download behavior for modified clicks.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = item;
+      gallery = items;
+      game.textContent = group.dataset.game;
+      lightbox.classList.toggle('portrait', group.classList.contains('portrait-gallery'));
+      showImage(index);
+      lightbox.showModal();
+      document.body.classList.add('modal-open');
+    }));
+  }
   lightbox.querySelector('[data-close-lightbox]').addEventListener('click', () => lightbox.close());
   lightbox.querySelector('.gallery-prev').addEventListener('click', () => showImage(activeIndex - 1));
   lightbox.querySelector('.gallery-next').addEventListener('click', () => showImage(activeIndex + 1));

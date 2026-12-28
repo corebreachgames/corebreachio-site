@@ -4,6 +4,16 @@ The Paper Football card uses the owner-supplied app icon from
 `paper-football/assets/icons/speeding_paper_football.png`, encoded as WebP
 at its original 1254 × 1254 resolution.
 
+The homepage and press room share three Paper Football gameplay captures
+from `paper-football/screenshots/`. Full-size WebP files preserve the original
+768 × 1024 pixels losslessly. Thumbnails are 480 × 640 WebP at quality 91.
+
+| Published screenshot | Source |
+| --- | --- |
+| `paper-football-solo.webp` | `bot-mode/768x1024/player.png` |
+| `paper-football-touchdown.webp` | `first-to-42/768x1024/bottom.png` |
+| `paper-football-extra-point.webp` | `first-to-42/768x1024/extra.png` |
+
 The game images and footage below come from the Runefall (`exile-survivors`)
 project. The source game repositories and the player's normal saves were not changed.
 
