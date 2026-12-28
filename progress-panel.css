@@ -59,11 +59,13 @@
 .progress-panel.is-collapsed { width: 180px; }
 
 .progress-panel-game {
-  padding: 16px;
   border-top: 1px solid var(--line);
 }
 
+.progress-panel-details { padding: 0 16px 16px; }
+
 .progress-panel-game-title {
+  overflow-wrap: anywhere;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 23px;
   font-weight: 400;
@@ -75,7 +77,6 @@
 
 .progress-panel-date {
   display: block;
-  margin-top: 7px;
   font-size: 8px;
   color: var(--muted);
 }
@@ -105,19 +106,18 @@
     min-height: max(720px, calc(var(--progress-panel-reserved-height, 0px) + 600px));
   }
 
-  .progress-panel-game {
+  .progress-panel-details:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 16px;
   }
 
-  .progress-panel-game-title, .progress-panel-date { grid-column: 1 / -1; }
+  .progress-panel-date { grid-column: 1 / -1; }
   .progress-panel-label { min-height: 28px; align-items: flex-start; }
 }
 
 @media (max-width: 600px) {
   .progress-panel { width: min(280px, calc(100vw - 24px)); }
-  .progress-panel-game { padding: 13px 16px 16px; }
   .progress-panel-game-title { font-size: 21px; }
   .progress-panel-meter { margin-top: 13px; }
 

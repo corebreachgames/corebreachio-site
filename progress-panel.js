@@ -37,36 +37,64 @@ for (const game of gameProgress) {
   }
 }
 
+function createToggle(target, label, initiallyExpanded) {
+  const button = element('button', 'progress-panel-toggle');
+  button.type = 'button';
+  button.setAttribute('aria-controls', target.id);
+  const icon = element('span');
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
+
+  function setExpanded(expanded) {
+    target.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    button.title = `${expanded ? 'Collapse' : 'Expand'} ${label}`;
+    button.setAttribute('aria-label', button.title);
+    icon.textContent = expanded ? '−' : '+';
+  }
+
+  setExpanded(initiallyExpanded);
+  return { button, setExpanded };
+}
+
 if (gameProgress.length) {
   const panel = element('aside', 'progress-panel');
   panel.setAttribute('aria-labelledby', 'game-progress-title');
   const header = element('div', 'progress-panel-header');
   const title = element('h2', 'progress-panel-title', 'Game progress');
   title.id = 'game-progress-title';
-  const toggle = element('button', 'progress-panel-toggle');
-  toggle.type = 'button';
-  toggle.setAttribute('aria-controls', 'game-progress-content');
-  toggle.setAttribute('aria-expanded', 'true');
-  toggle.setAttribute('aria-label', 'Collapse game progress');
-  toggle.title = 'Collapse game progress';
-  const toggleIcon = element('span', '', '−');
-  toggleIcon.setAttribute('aria-hidden', 'true');
-  toggle.append(toggleIcon);
-  header.append(title, toggle);
   const content = element('div', 'progress-panel-content');
   content.id = 'game-progress-content';
+  const toggle = createToggle(content, 'game progress', true);
+  header.append(title, toggle.button);
 
-  for (const game of gameProgress) {
+  let openGame = null;
+  for (const [index, game] of gameProgress.entries()) {
     const section = element('section', 'progress-panel-game');
+    const gameHeader = element('div', 'progress-panel-header');
     const heading = element('h3', 'progress-panel-game-title');
     heading.id = `floating-game-${game.id}`;
     section.setAttribute('aria-labelledby', heading.id);
     const gameLink = element('a', '', game.name);
     gameLink.href = new URL(`#${game.id}`, homeURL).href;
     heading.append(gameLink);
+    const details = element('div', 'progress-panel-details');
+    details.id = `floating-details-${game.id}`;
+    const gameToggle = createToggle(details, `${game.name} progress`, index === 0);
+    if (index === 0) openGame = gameToggle;
+    gameToggle.button.addEventListener('click', () => {
+      openGame?.setExpanded(false);
+      openGame = openGame === gameToggle ? null : gameToggle;
+      if (openGame) {
+        openGame.setExpanded(true);
+        // Keep the new heading and its first meters in view on short screens.
+        gameHeader.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+    gameHeader.append(heading, gameToggle.button);
     const date = element('time', 'progress-panel-date', `Updated ${formatDate(game.updated)}`);
     date.dateTime = game.updated;
-    section.append(heading, date);
+    details.append(date);
 
     for (const meter of game.meters) {
       const row = element('div', 'progress-panel-meter');
@@ -80,20 +108,16 @@ if (gameProgress.length) {
       progress.value = meter.value;
       labelRow.append(label, value);
       row.append(labelRow, progress);
-      section.append(row);
+      details.append(row);
     }
+    section.append(gameHeader, details);
     content.append(section);
   }
 
   panel.append(header, content);
-  toggle.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.setAttribute('aria-label', `${expanded ? 'Collapse' : 'Expand'} game progress`);
-    toggle.title = toggle.getAttribute('aria-label');
-    toggleIcon.textContent = expanded ? '−' : '+';
-    content.hidden = !expanded;
-    panel.classList.toggle('is-collapsed', !expanded);
+  toggle.button.addEventListener('click', () => {
+    toggle.setExpanded(content.hidden);
+    panel.classList.toggle('is-collapsed', content.hidden);
   });
 
   const siteHeader = document.querySelector('.site-header');

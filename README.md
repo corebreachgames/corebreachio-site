@@ -53,8 +53,10 @@ development Chromium builds omit this codec.
 
 Edit `game-progress.js` to update percentages or add games. The floating panel
 lists every game and meter from that shared list on the home, press, and error
-pages. It opens expanded on every page load and can be collapsed with its minus
-button. It follows the bottom of the visible header (including an open mobile
+pages. The first game starts expanded on each page load. Use the + or − beside
+a game to show or hide its progress. Opening a game closes the previous one.
+The panel's own − button hides the entire list without changing that selection.
+The panel follows the bottom of the visible header (including an open mobile
 menu) and stays 12 pixels from the top after the header scrolls away.
 
 The Runefall section's inline meters are synchronized from the same list. Its

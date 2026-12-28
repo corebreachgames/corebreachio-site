@@ -75,8 +75,9 @@ async function assertRenderedGames(page, games, homeURL) {
     })),
   }));
   assert.deepEqual(actual, expected, 'Every game, accessible meter label, value and percentage matches the supplied data');
-  const meterCount = games.reduce((total, game) => total + game.meters.length, 0);
-  assert.equal(await panel.getByRole('progressbar').count(), meterCount);
+  assert.equal(await panel.getByRole('progressbar', { includeHidden: true }).count(),
+    games.reduce((total, game) => total + game.meters.length, 0));
+  assert.equal(await panel.getByRole('progressbar').count(), games[0].meters.length);
   const ids = await panel.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
   assert.equal(new Set(ids).size, ids.length, 'Game and meter IDs stay unique across the panel');
 }
@@ -214,6 +215,37 @@ test('floating game progress', async (t) => {
       assert.equal(await page.locator('#game-progress-content').isVisible(), true);
     });
 
+    await t.test('allows one expanded game or none and remembers it when hiding the panel', async t => {
+      const games = [makeFixtureGame(1, 2), makeFixtureGame(2, 3), makeFixtureGame(3, 1)];
+      const page = await visit(t, { games, viewport: { width: 375, height: 667 } });
+      const sections = page.locator('.progress-panel-game');
+      async function checkOpenGame(openIndex) {
+        for (const [index, game] of games.entries()) {
+          const section = sections.nth(index);
+          const expanded = index === openIndex;
+          const name = `${expanded ? 'Collapse' : 'Expand'} ${game.name} progress`;
+          const button = section.getByRole('button', { name, exact: true });
+          assert.equal(await button.getAttribute('aria-expanded'), String(expanded));
+          assert.equal(await section.getByRole('link', { name: game.name }).isVisible(), true);
+          assert.equal(await section.locator('time').isVisible(), expanded);
+          assert.equal(await section.getByRole('progressbar').count(), expanded ? game.meters.length : 0);
+        }
+      }
+      await checkOpenGame(0);
+      const second = sections.nth(1).getByRole('button');
+      await second.click();
+      await checkOpenGame(1);
+      await page.getByRole('button', { name: 'Collapse game progress' }).click();
+      await page.getByRole('button', { name: 'Expand game progress' }).click();
+      await checkOpenGame(1);
+      await second.press('Space');
+      await checkOpenGame(-1);
+      await sections.last().getByRole('button').press('Enter');
+      await checkOpenGame(2);
+      await sections.first().getByRole('button').click();
+      await checkOpenGame(0);
+    });
+
     await t.test('fits mobile screens and follows an opened navigation menu', async t => {
       const page = await visit(t, { viewport: { width: 375, height: 667 } });
       await checkPosition(page);
@@ -235,6 +267,7 @@ test('floating game progress', async (t) => {
 
     await t.test('keeps every game reachable on a short landscape screen', async t => {
       const games = Array.from({ length: 8 }, (_, index) => makeFixtureGame(index, index % 5 + 1));
+      games[0] = makeFixtureGame(0, 12);
       const page = await visit(t, { viewport: { width: 667, height: 375 }, games });
       const panel = await page.locator('.progress-panel').boundingBox();
       assert.ok(panel.y + panel.height <= 363);
@@ -245,6 +278,13 @@ test('floating game progress', async (t) => {
         const rect = link.getBoundingClientRect();
         return rect.top >= 0 && rect.bottom <= innerHeight;
       }), true);
+      const section = page.locator('.progress-panel-game').last();
+      await section.getByRole('button').click();
+      const bounds = await page.locator('#game-progress-content').boundingBox();
+      const heading = await lastGame.boundingBox();
+      const meter = await section.getByRole('progressbar').first().boundingBox();
+      assert.ok(heading.y >= bounds.y && meter.y + meter.height <= bounds.y + bounds.height);
+      assert.equal(await page.evaluate(() => window.scrollY), 0);
       await page.getByRole('button', { name: 'Collapse game progress' }).click();
       assert.equal(await page.locator('#game-progress-content').isVisible(), false);
     });
