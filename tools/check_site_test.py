@@ -13,7 +13,7 @@ class LocalLinkChecks(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.write('tools/check_site.py', Path(__file__).with_name('check_site.py').read_text(encoding='utf-8'))
-        self.write('index.html', ''.join(f'<progress value="{value}"></progress>' for value in [95, 10, 75, 0]))
+        self.write('index.html', ''.join(f'<progress value="{value}"></progress>' for value in [95, 10, 95, 0]))
         self.write('press/index.html', '<h1 id="facts">Press</h1>')
         self.write('privacy/index.html', '<h1>Privacy policy</h1>')
         self.write('404.html', '<h1 id="main">Missing page</h1>')

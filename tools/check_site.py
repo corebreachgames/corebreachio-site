@@ -62,8 +62,8 @@ for path, page in pages.items():
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(ROOT)}: missing anchor {ref}')
 home = pages.get(ROOT / 'index.html')
-if home and sorted(home.progress) != [0, 10, 75, 95]:
-    errors.append('Runefall progress must show exactly 95%, 10%, 75%, 0%')
+if home and sorted(home.progress) != [0, 10, 95, 95]:
+    errors.append('Runefall progress must show exactly 95%, 10%, 95%, 0%')
 for name in ['assets/video/runefall-gameplay.mp4', '.nojekyll', 'CNAME', '.github/workflows/pages.yml', 'robots.txt', 'sitemap.xml']:
     if not (ROOT / name).exists():
         errors.append(f'Missing delivery asset: {name}')
