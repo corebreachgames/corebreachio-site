@@ -1,7 +1,11 @@
 # Promotional media sources
 
-All game images and footage come from the Runefall (`exile-survivors`) project.
-The source game repository and the player's normal saves were not changed.
+The Paper Football card uses the owner-supplied app icon from
+`paper-football/assets/icons/speeding_paper_football.png`, encoded as WebP
+at its original 1254 × 1254 resolution.
+
+The game images and footage below come from the Runefall (`exile-survivors`)
+project. The source game repositories and the player's normal saves were not changed.
 
 | Published asset | Source |
 | --- | --- |

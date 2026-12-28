@@ -113,11 +113,13 @@
   }
 
   .progress-panel-date { grid-column: 1 / -1; }
+  .progress-panel-meter:only-of-type { grid-column: 1 / -1; }
   .progress-panel-label { min-height: 28px; align-items: flex-start; }
 }
 
 @media (max-width: 600px) {
   .progress-panel { width: min(280px, calc(100vw - 24px)); }
+  .has-progress-panel .game-feature { scroll-margin-top: 52px; }
   .progress-panel-game-title { font-size: 21px; }
   .progress-panel-meter { margin-top: 13px; }
 

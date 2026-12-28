@@ -304,6 +304,27 @@ test('floating game progress', async (t) => {
       assert.equal(await page.locator('label[for="progress-core"]').textContent(), 'Changed milestone');
     });
 
+    await t.test('keeps both beta meters independent and reveals the linked card', async t => {
+      const games = [
+        { id: 'runefall', name: 'First', updated: '2026-01-01', meters: [
+          { id: 'beta', label: 'Beta testing', value: 12 },
+        ] },
+        { id: 'paper-football', name: 'Second', updated: '2026-01-02', meters: [
+          { id: 'beta-testing', label: 'Beta testing', value: 63 },
+        ] },
+      ];
+      const page = await visit(t, { games, viewport: { width: 820, height: 900 } });
+      assert.equal(await page.locator('#progress-beta').getAttribute('value'), '12');
+      const card = page.locator('#paper-football');
+      assert.equal(await card.getByRole('progressbar', { name: 'Beta testing' }).getAttribute('value'), '63');
+      await page.getByRole('link', { name: 'Second' }).click();
+      await page.locator('#game-progress-content').waitFor({ state: 'hidden' });
+      assert.equal(new URL(page.url()).hash, '#paper-football');
+      await checkPosition(page);
+      const panel = await page.locator('.progress-panel').boundingBox();
+      assert.ok((await card.boundingBox()).y >= panel.y + panel.height);
+    });
+
     await t.test('is available on the press and error pages and under a GitHub project path', async t => {
       for (const url of ['/press/', '/404.html', '/corebreachio-site/press/']) {
         const page = await visit(t, { url });

@@ -13,7 +13,9 @@ class LocalLinkChecks(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.write('tools/check_site.py', Path(__file__).with_name('check_site.py').read_text(encoding='utf-8'))
-        self.write('index.html', ''.join(f'<progress value="{value}"></progress>' for value in [95, 10, 95, 0]))
+        self.write('index.html', '<div data-game-progress="runefall">'
+                   + ''.join(f'<progress value="{value}"></progress>' for value in [95, 10, 95, 0])
+                   + '</div><div data-game-progress="paper-football"><progress value="50"></progress></div>')
         self.write('press/index.html', '<h1 id="facts">Press</h1>')
         self.write('privacy/index.html', '<h1>Privacy policy</h1>')
         self.write('404.html', '<h1 id="main">Missing page</h1>')
@@ -33,6 +35,14 @@ class LocalLinkChecks(unittest.TestCase):
 
     def check(self):
         return subprocess.run([sys.executable, str(self.root / 'tools/check_site.py')], capture_output=True, text=True)
+
+    def test_rejects_an_extra_paper_football_meter(self):
+        home = (self.root / 'index.html').read_text(encoding='utf-8')
+        self.write('index.html', home.replace('<progress value="50">', '<progress value="10"></progress><progress value="50">'))
+        result = self.check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Paper Football progress', result.stdout)
+        self.assertNotIn('Runefall progress', result.stdout)
 
     def test_site_root_links_and_encoded_names(self):
         self.write('404.html', '<base href="/"><a href="/">Home</a><a href="/press/#facts">Press</a><img src="/assets/logo%20mark.png" alt="Logo">')

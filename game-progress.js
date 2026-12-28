@@ -14,4 +14,12 @@ window.corebreachGameProgress = [
       { id: 'sounds', label: 'Sound Effects', value: 40 },
     ],
   },
+  {
+    id: 'paper-football',
+    name: 'Paper Football',
+    updated: '2026-12-28',
+    meters: [
+      { id: 'beta-testing', label: 'Beta testing', value: 50 },
+    ],
+  },
 ];

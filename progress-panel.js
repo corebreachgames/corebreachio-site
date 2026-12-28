@@ -115,10 +115,19 @@ if (gameProgress.length) {
   }
 
   panel.append(header, content);
-  toggle.button.addEventListener('click', () => {
-    toggle.setExpanded(content.hidden);
-    panel.classList.toggle('is-collapsed', content.hidden);
-  });
+  function setPanelExpanded(expanded) {
+    toggle.setExpanded(expanded);
+    panel.classList.toggle('is-collapsed', !expanded);
+  }
+  toggle.button.addEventListener('click', () => setPanelExpanded(content.hidden));
+
+  // Leave the linked game's artwork and title visible below the fixed panel.
+  function revealLinkedGame() {
+    if (document.getElementById(location.hash.slice(1))?.matches('.game-feature')) {
+      setPanelExpanded(false);
+    }
+  }
+  window.addEventListener('hashchange', revealLinkedGame);
 
   const siteHeader = document.querySelector('.site-header');
   const menuToggle = siteHeader?.querySelector('.menu-toggle');
@@ -147,6 +156,7 @@ if (gameProgress.length) {
   document.body.classList.add('has-progress-panel');
   document.body.append(panel);
   positionPanel();
+  revealLinkedGame();
   window.addEventListener('scroll', schedulePosition, { passive: true });
   window.addEventListener('resize', schedulePosition);
   if (siteHeader && typeof ResizeObserver === 'function') {

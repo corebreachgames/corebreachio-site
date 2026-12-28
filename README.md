@@ -3,7 +3,7 @@
 Static company website for corebreach.io, intended for GitHub Pages. HTML, CSS,
 and vanilla JavaScript; no backend or database.
 
-The landing page and press room include the company logo, Runefall artwork,
+The landing page and press room include the company logo, Paper Football and Runefall artwork,
 actual gameplay footage, screenshots, a downloadable press kit, and development
 progress meters. The site is ready for review on `feature/corebreachio-site`;
 merging and publishing remain on hold at the user's request.
@@ -53,15 +53,16 @@ development Chromium builds omit this codec.
 
 Edit `game-progress.js` to update percentages or add games. The floating panel
 lists every game and meter from that shared list on the home, press, and error
-pages. The first game starts expanded on each page load. Use the + or − beside
+pages. The first game starts expanded. Links to a game card collapse the panel
+so the artwork and title stay visible. Use the + or − beside
 a game to show or hide its progress. Opening a game closes the previous one.
 The panel's own − button hides the entire list without changing that selection.
 The panel follows the bottom of the visible header (including an open mobile
 menu) and stays 12 pixels from the top after the header scrolls away.
 
-The Runefall section's inline meters are synchronized from the same list. Its
-HTML also provides fallback values for visitors with JavaScript disabled;
-update those fallback values when changing the published snapshot.
+The inline meters for Runefall and Paper Football use the same list. When
+changing an inline value, update its HTML fallback for visitors with JavaScript
+disabled and the expected snapshot in `tools/check_site.py`.
 
 ## Promotional media
 

@@ -15,7 +15,8 @@ class Page(HTMLParser):
         self.refs = []
         self.ids = set()
         self.images = []
-        self.progress = []
+        self.progress = {}
+        self.progress_groups = [None]
         self.base_href = None
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -32,8 +33,13 @@ class Page(HTMLParser):
                 self.refs.append(attrs[attr])
         if tag == 'img' and 'alt' not in attrs:
             errors.append('Image is missing an alt attribute')
+        if tag == 'div':
+            self.progress_groups.append(attrs.get('data-game-progress', self.progress_groups[-1]))
         if tag == 'progress':
-            self.progress.append(int(attrs['value']))
+            self.progress.setdefault(self.progress_groups[-1], []).append(int(attrs['value']))
+    def handle_endtag(self, tag):
+        if tag == 'div' and len(self.progress_groups) > 1:
+            self.progress_groups.pop()
 
 pages = {}
 for name in PUBLIC_HTML:
@@ -62,8 +68,10 @@ for path, page in pages.items():
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(ROOT)}: missing anchor {ref}')
 home = pages.get(ROOT / 'index.html')
-if home and sorted(home.progress) != [0, 10, 95, 95]:
+if home and sorted(home.progress.get('runefall', [])) != [0, 10, 95, 95]:
     errors.append('Runefall progress must show exactly 95%, 10%, 95%, 0%')
+if home and home.progress.get('paper-football') != [50]:
+    errors.append('Paper Football progress must show exactly one meter at 50%')
 for name in ['assets/video/runefall-gameplay.mp4', '.nojekyll', 'CNAME', '.github/workflows/pages.yml', 'robots.txt', 'sitemap.xml']:
     if not (ROOT / name).exists():
         errors.append(f'Missing delivery asset: {name}')
