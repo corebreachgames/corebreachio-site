@@ -121,9 +121,10 @@ if (gameProgress.length) {
   }
   toggle.button.addEventListener('click', () => setPanelExpanded(content.hidden));
 
-  // Leave the linked game's artwork and title visible below the fixed panel.
+  // Keep a linked game or its video clear of the fixed panel.
   function revealLinkedGame() {
-    if (document.getElementById(location.hash.slice(1))?.matches('.game-feature')) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.game-feature, #gameplay, #paper-football-gameplay')) {
       setPanelExpanded(false);
     }
   }

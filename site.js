@@ -27,9 +27,10 @@ if (menuButton && navigation) {
   matchMedia('(min-width: 601px)').addEventListener('change', closeMenu);
 }
 
-const video = document.querySelector('#gameplay-video');
-const videoCover = document.querySelector('.video-cover');
-if (video && videoCover) {
+const gameplayVideos = document.querySelectorAll('.video-frame video');
+for (const video of gameplayVideos) {
+  const frame = video.closest('.video-frame');
+  const videoCover = frame.querySelector('.video-cover');
   videoCover.hidden = false;
   videoCover.addEventListener('click', async () => {
     videoCover.hidden = true;
@@ -42,11 +43,14 @@ if (video && videoCover) {
     }
   });
   video.addEventListener('play', () => {
+    for (const other of gameplayVideos) {
+      if (other !== video) other.pause();
+    }
     videoCover.hidden = true;
-    video.closest('.video-frame').classList.add('is-playing');
+    frame.classList.add('is-playing');
   });
   video.addEventListener('ended', () => {
-    video.closest('.video-frame').classList.remove('is-playing');
+    frame.classList.remove('is-playing');
     videoCover.hidden = false;
   });
   document.addEventListener('visibilitychange', () => {

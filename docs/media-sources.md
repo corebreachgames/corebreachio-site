@@ -14,6 +14,13 @@ from `paper-football/screenshots/`. Full-size WebP files preserve the original
 | `paper-football-touchdown.webp` | `first-to-42/768x1024/bottom.png` |
 | `paper-football-extra-point.webp` | `first-to-42/768x1024/extra.png` |
 
+The Paper Football video shows a complete two-player match to 14 in a temporary
+copy of game revision `c460a27`. A capture script supplied ten timed flicks
+through the table's input handling. The game simulated the shots and scored
+the 14–7 result using normal friction and kick seed 2103. Godot 4.7.2's movie
+writer recorded the embedded 720 × 1280 viewport at 30 fps. Frames 6 through
+905 (zero-based) form the silent H.264 clip. The WebP poster is from 11 seconds.
+
 The game images and footage below come from the Runefall (`exile-survivors`)
 project. The source game repositories and the player's normal saves were not changed.
 

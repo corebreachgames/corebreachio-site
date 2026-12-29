@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101110">
   <title>Core Breach — Independent games. Unforgettable worlds.</title>
-  <meta name="description" content="Discover Runefall and Paper Football, two games from independent studio Core Breach. Browse gameplay screenshots and follow development progress for both games.">
+  <meta name="description" content="Discover Runefall and Paper Football, two games from independent studio Core Breach. Watch gameplay, browse screenshots and follow development progress for both games.">
   <link rel="canonical" href="https://corebreach.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Core Breach — Worlds worth getting lost in.">
@@ -92,6 +92,7 @@
             <h3 id="paper-football-title">Paper Football</h3>
             <p class="body-copy">Flick a folded paper football across the lunch table. Leave a corner hanging over the far edge for a touchdown. Play against a bot or challenge a friend on the same phone.</p>
             <div class="game-tags" aria-label="Game genres and modes"><span>Tabletop sports</span><span>Solo</span><span>Pass and play</span></div>
+            <div class="game-actions"><a class="button button-gold" href="#paper-football-gameplay"><span class="play-triangle" aria-hidden="true"></span> Watch gameplay</a></div>
             <div class="progress-grid" data-game-progress="paper-football">
               <div class="progress-item">
                 <div class="progress-label"><label for="progress-beta-testing">Beta testing</label><span>50<span class="percent">%</span></span></div>
@@ -102,9 +103,21 @@
           </div>
         </article>
 
-        <section id="paper-football-screenshots" aria-labelledby="paper-football-screenshots-title">
-          <h3 id="paper-football-screenshots-title" class="eyebrow section-index">Paper Football gameplay</h3>
-          <div class="screenshot-gallery portrait-gallery" data-game="Paper Football">
+        <section id="paper-football-gameplay" aria-labelledby="paper-football-gameplay-title">
+          <div class="video-frame">
+            <video id="paper-football-video" controls playsinline preload="none" poster="assets/images/paper-football-video-poster.webp" aria-label="Paper Football gameplay. Two players trade flicks, touchdowns and extra points in a match to 14. Silent video.">
+              <source src="assets/video/paper-football-gameplay.mp4" type="video/mp4">
+              Your browser cannot play this video. <a href="assets/video/paper-football-gameplay.mp4">Download the Paper Football gameplay video</a>.
+            </video>
+            <button class="video-cover" type="button" aria-label="Play Paper Football gameplay video" hidden><span class="video-play"><span class="play-triangle" aria-hidden="true"></span></span><span class="video-cover-title">Play video</span></button>
+          </div>
+          <div class="match-intro">
+            <p class="eyebrow section-index">Paper Football gameplay</p>
+            <h3 id="paper-football-gameplay-title">First to 14.</h3>
+            <p class="body-copy">If a flick stops short, the next player shoots from that spot. Watch a two-player match come down to one last kick.</p>
+            <div class="video-caption"><span>Development footage · 30 seconds · Silent video</span></div>
+          </div>
+          <div id="paper-football-screenshots" class="screenshot-gallery portrait-gallery" data-game="Paper Football" aria-label="Paper Football screenshots">
             <a class="screenshot" href="assets/images/paper-football-solo.webp" data-gallery data-caption="Playing against the bot">
               <img src="assets/images/paper-football-solo-thumb.webp" alt="A folded football lined up for the opening flick against the bot on a sheet of notebook paper." width="480" height="640" loading="lazy">
               <span>Playing against the bot <span aria-hidden="true">↗</span></span>

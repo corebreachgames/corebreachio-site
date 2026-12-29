@@ -71,9 +71,9 @@ The current Forge and inventory captures are saved as original PNGs under
 skills, and expansions used in the capture session. `tools/prepare_media.py`
 generates the full-size WebP images and thumbnails from those originals.
 
-The silent gameplay clip is 30 seconds, 1280 × 720, H.264 at 30 fps. It was
-captured offscreen using Godot's movie writer in an isolated game copy. A frame
-limit stops capture automatically. For future capture sessions, send **Stop
+Both silent gameplay clips run for 30 seconds in H.264 at 30 fps. Runefall is
+1280 × 720 and Paper Football is 720 × 1280. Both use Godot's movie writer in
+isolated game copies with automatic frame limits. For future capture sessions, send **Stop
 capture** in the chat to request an early stop; the recording must be finalized
 before closing the runtime. Rendering may take longer than the clip's duration.
 
